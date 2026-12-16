@@ -5,7 +5,9 @@ import { TextTransformer } from './text';
 
 function splitTextWithRegex(text: string, separator: string, separatorPosition?: 'start' | 'end'): string[] {
   if (!separator) {
-    return text.split('');
+    // Split by code points, not UTF-16 units, so a chunk never ends inside a surrogate pair.
+    // Convex refuses to store half of an emoji.
+    return Array.from(text);
   }
 
   if (!separatorPosition) {

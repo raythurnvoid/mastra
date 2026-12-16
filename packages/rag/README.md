@@ -8,6 +8,7 @@ Other chunk strategies, metadata extraction, tracing, and retrieval tools are no
 The fork keeps Node APIs out of the runtime and uses the app's published `@mastra/core` dependency for types.
 
 The upstream blank-line fix is included. No local separator patch is needed.
+One local patch: the last-resort split in `character.ts` splits by code points, so a chunk never holds half of an emoji. Convex refuses to store a lone surrogate.
 After updating upstream, preserve these limits and run the app's Markdown chunking and file-read tests.
 
 The sections below describe the full upstream package.
